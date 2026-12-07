@@ -30,8 +30,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <header className="flex justify-end gap-2 p-4">
             <Suspense>
               <Show when="signed-out">
-                <SignInButton />
-                <SignUpButton />
+                <SignInButton mode="modal" />
+                <SignUpButton mode="modal" />
               </Show>
               <Show when="signed-in">
                 <UserButton />
