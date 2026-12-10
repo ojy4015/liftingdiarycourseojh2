@@ -6,7 +6,7 @@ No test suite is configured yet.
 
 ## IMPORTANT: Always Consult `/docs` First
 
-**Before generating ANY code, ALWAYS first read the relevant docs file(s) within the `/docs` directory.** These files define the project's conventions and standards and take precedence over general assumptions. If a relevant doc exists, the generated code MUST follow it.
+**Before generating ANY code, ALWAYS first read the relevant docs file(s) within the `/docs` directory.** These files define the project's conventions and standards and take precedence over general assumptions. If a relevant doc exists, the generated code MUST follow it:
 
 - /docs/ui.md
 - /docs/data-fetching.md
