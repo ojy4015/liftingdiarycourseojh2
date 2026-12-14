@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { format, isValid, parse } from "date-fns";
 import { connection } from "next/server";
+import { redirect } from "next/navigation";
+import { auth } from "@clerk/nextjs/server";
 
 import {
   Card,
@@ -26,6 +28,9 @@ async function DashboardContent({
 }: {
   searchParams: PageProps<"/dashboard">["searchParams"];
 }) {
+  const { userId } = await auth();
+  if (!userId) redirect("/sign-in");
+
   const { date: dateParam } = await searchParams;
   // Mark as request-time before reading the current time (cacheComponents).
   await connection();
