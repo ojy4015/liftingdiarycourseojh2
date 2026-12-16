@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { format, isValid, parse } from "date-fns";
+import Link from "next/link";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
@@ -57,33 +58,39 @@ async function DashboardContent({
           </Card>
         ) : (
           workouts.map((workout) => (
-            <Card key={workout.id}>
-              <CardHeader>
-                <CardTitle>{workout.name ?? "Untitled workout"}</CardTitle>
-                <CardDescription>
-                  {workout.workoutExercises.length} exercises
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="divide-y">
-                  {workout.workoutExercises.map((we) => (
-                    <li
-                      key={we.id}
-                      className="flex justify-between gap-4 py-2 text-sm"
-                    >
-                      <span className="font-medium">{we.exercise.name}</span>
-                      <span className="text-right text-muted-foreground">
-                        {we.sets.length} sets
-                        {we.sets.length > 0 &&
-                          ` · ${we.sets
-                            .map((s) => (s.weight ? `${Number(s.weight)}kg` : "BW"))
-                            .join(", ")}`}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
+            <Link
+              key={workout.id}
+              href={`/dashboard/workout/${workout.id}`}
+              className="rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              <Card className="transition-colors hover:bg-muted/50">
+                <CardHeader>
+                  <CardTitle>{workout.name ?? "Untitled workout"}</CardTitle>
+                  <CardDescription>
+                    {workout.workoutExercises.length} exercises
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="divide-y">
+                    {workout.workoutExercises.map((we) => (
+                      <li
+                        key={we.id}
+                        className="flex justify-between gap-4 py-2 text-sm"
+                      >
+                        <span className="font-medium">{we.exercise.name}</span>
+                        <span className="text-right text-muted-foreground">
+                          {we.sets.length} sets
+                          {we.sets.length > 0 &&
+                            ` · ${we.sets
+                              .map((s) => (s.weight ? `${Number(s.weight)}kg` : "BW"))
+                              .join(", ")}`}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </Link>
           ))
         )}
       </section>
