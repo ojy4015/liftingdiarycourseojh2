@@ -10,6 +10,9 @@ No test suite is configured yet.
 
 - /docs/ui.md
 - /docs/data-fetching.md
+- /docs/auth.md
+- /docs/data-mutations.md
+- /docs/routing.md
 
 ## Gotchas
 
