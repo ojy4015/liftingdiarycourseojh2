@@ -1,4 +1,5 @@
 import { auth } from "@clerk/nextjs/server";
+import { and, eq } from "drizzle-orm";
 import { addDays, startOfDay } from "date-fns";
 import { db } from "@/db";
 import { workouts } from "@/db/schema";
@@ -44,4 +45,31 @@ export async function createWorkout(data: {
     .values({ ...data, userId })
     .returning();
   return workout;
+}
+
+export async function getWorkoutById(workoutId: number) {
+  const { userId } = await auth();
+  if (!userId) throw new Error("Unauthorized");
+
+  const [workout] = await db
+    .select()
+    .from(workouts)
+    .where(and(eq(workouts.id, workoutId), eq(workouts.userId, userId)));
+
+  return workout ?? null;
+}
+
+export async function updateWorkout(
+  workoutId: number,
+  data: { name: string | null; startedAt: Date },
+) {
+  const { userId } = await auth();
+  if (!userId) throw new Error("Unauthorized");
+
+  const [workout] = await db
+    .update(workouts)
+    .set(data)
+    .where(and(eq(workouts.id, workoutId), eq(workouts.userId, userId)))
+    .returning();
+  return workout ?? null;
 }
