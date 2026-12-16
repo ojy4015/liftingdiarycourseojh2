@@ -24,10 +24,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <ClerkProvider>
+        <ClerkProvider
+          appearance={{
+            variables: {
+              colorBackground: "var(--card)",
+              colorForeground: "var(--card-foreground)",
+              colorPrimary: "var(--primary)",
+              colorPrimaryForeground: "var(--primary-foreground)",
+              colorMuted: "var(--muted)",
+              colorMutedForeground: "var(--muted-foreground)",
+              colorNeutral: "var(--foreground)",
+              colorInput: "var(--input)",
+              colorInputForeground: "var(--foreground)",
+              colorRing: "var(--ring)",
+              colorDanger: "var(--destructive)",
+              colorModalBackdrop: "black",
+            },
+          }}
+        >
           <header className="flex justify-end gap-2 p-4">
             <Suspense>
               <Show when="signed-out">
