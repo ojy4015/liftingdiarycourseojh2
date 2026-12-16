@@ -1,8 +1,10 @@
 import { ClerkProvider, SignInButton, SignUpButton, Show, UserButton } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { ThemeProvider } from "next-themes";
 import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "./theme-toggle";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -24,44 +26,48 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <ClerkProvider
-          appearance={{
-            variables: {
-              colorBackground: "var(--card)",
-              colorForeground: "var(--card-foreground)",
-              colorPrimary: "var(--primary)",
-              colorPrimaryForeground: "var(--primary-foreground)",
-              colorMuted: "var(--muted)",
-              colorMutedForeground: "var(--muted-foreground)",
-              colorNeutral: "var(--foreground)",
-              colorInput: "var(--input)",
-              colorInputForeground: "var(--foreground)",
-              colorRing: "var(--ring)",
-              colorDanger: "var(--destructive)",
-              colorModalBackdrop: "black",
-            },
-          }}
-        >
-          <header className="flex justify-end gap-2 p-4">
-            <Suspense>
-              <Show when="signed-out">
-                <SignInButton mode="modal">
-                  <Button variant="outline">Sign in</Button>
-                </SignInButton>
-                <SignUpButton mode="modal">
-                  <Button>Sign up</Button>
-                </SignUpButton>
-              </Show>
-              <Show when="signed-in">
-                <UserButton />
-              </Show>
-            </Suspense>
-          </header>
-          {children}
-        </ClerkProvider>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+          <ClerkProvider
+            appearance={{
+              variables: {
+                colorBackground: "var(--card)",
+                colorForeground: "var(--card-foreground)",
+                colorPrimary: "var(--primary)",
+                colorPrimaryForeground: "var(--primary-foreground)",
+                colorMuted: "var(--muted)",
+                colorMutedForeground: "var(--muted-foreground)",
+                colorNeutral: "var(--foreground)",
+                colorInput: "var(--input)",
+                colorInputForeground: "var(--foreground)",
+                colorRing: "var(--ring)",
+                colorDanger: "var(--destructive)",
+                colorModalBackdrop: "black",
+              },
+            }}
+          >
+            <header className="flex items-center justify-end gap-2 p-4">
+              <ThemeToggle />
+              <Suspense>
+                <Show when="signed-out">
+                  <SignInButton mode="modal">
+                    <Button variant="outline">Sign in</Button>
+                  </SignInButton>
+                  <SignUpButton mode="modal">
+                    <Button>Sign up</Button>
+                  </SignUpButton>
+                </Show>
+                <Show when="signed-in">
+                  <UserButton />
+                </Show>
+              </Suspense>
+            </header>
+            {children}
+          </ClerkProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
