@@ -104,6 +104,7 @@ export default function DashboardPage({ searchParams }: PageProps<"/dashboard">)
       <Suspense fallback={null}>
         <DashboardContent searchParams={searchParams} />
       </Suspense>
+      <p>this is test</p>
     </main>
   );
 }
