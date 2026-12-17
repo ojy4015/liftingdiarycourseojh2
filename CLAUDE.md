@@ -13,6 +13,7 @@ No test suite is configured yet.
 - /docs/auth.md
 - /docs/data-mutations.md
 - /docs/routing.md
+- /docs/git-rules.md
 
 ## Gotchas
 
