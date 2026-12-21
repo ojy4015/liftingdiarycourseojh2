@@ -1,10 +1,12 @@
 import { Suspense } from "react";
 import { format, isValid, parse } from "date-fns";
+import { PlusIcon } from "lucide-react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
 
+import { buttonVariants } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -39,11 +41,8 @@ async function DashboardContent({
   const workouts = await getWorkoutsForDate(date);
 
   return (
-    <>
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
-        <DashboardClient date={date} />
-      </div>
+    <div className="flex flex-col gap-6">
+      <DashboardClient date={date} />
 
       <section className="flex flex-col gap-4">
         <h2 className="text-xl font-semibold">
@@ -94,13 +93,21 @@ async function DashboardContent({
           ))
         )}
       </section>
-    </>
+    </div>
   );
 }
 
 export default function DashboardPage({ searchParams }: PageProps<"/dashboard">) {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
+        <Link href="/dashboard/workout/new" className={buttonVariants()}>
+          <PlusIcon />
+          Log New Workout
+        </Link>
+      </div>
+
       <Suspense fallback={null}>
         <DashboardContent searchParams={searchParams} />
       </Suspense>

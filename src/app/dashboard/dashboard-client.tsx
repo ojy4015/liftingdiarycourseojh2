@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { startTransition, useOptimistic, useState } from "react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
@@ -16,6 +16,8 @@ import {
 export function DashboardClient({ date }: { date: Date }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  // Show the clicked day immediately while the server fetches its workouts.
+  const [selected, setSelected] = useOptimistic(date);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -23,17 +25,22 @@ export function DashboardClient({ date }: { date: Date }) {
         render={<Button variant="outline" className="w-[220px] justify-start" />}
       >
         <CalendarIcon />
-        {format(date, "do MMM yyyy")}
+        {format(selected, "do MMM yyyy")}
       </PopoverTrigger>
-      <PopoverContent className="w-auto p-0" align="end">
+      <PopoverContent className="w-auto p-0" align="start">
         <Calendar
           mode="single"
-          selected={date}
+          required
+          selected={selected}
+          defaultMonth={selected}
           onSelect={(d) => {
-            if (d) {
-              setOpen(false);
-              router.push(`/dashboard?date=${format(d, "yyyy-MM-dd")}`);
-            }
+            setOpen(false);
+            startTransition(() => {
+              setSelected(d);
+              router.push(`/dashboard?date=${format(d, "yyyy-MM-dd")}`, {
+                scroll: false,
+              });
+            });
           }}
         />
       </PopoverContent>
