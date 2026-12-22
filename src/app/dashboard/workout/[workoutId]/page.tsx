@@ -9,9 +9,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { getWorkoutById } from "@/data/workouts";
+import { getExercises } from "@/data/exercises";
+import { getWorkoutWithExercises } from "@/data/workouts";
 
 import { EditWorkoutForm } from "./edit-workout-form";
+import { LogExercises } from "./log-exercises";
 
 async function EditWorkoutContent({
   params,
@@ -25,23 +27,33 @@ async function EditWorkoutContent({
   const id = Number(workoutId);
   if (!Number.isInteger(id) || id <= 0) notFound();
 
-  const workout = await getWorkoutById(id);
+  const [workout, exercises] = await Promise.all([
+    getWorkoutWithExercises(id),
+    getExercises(),
+  ]);
   if (!workout) notFound();
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Edit workout</CardTitle>
-        <CardDescription>Update this workout session.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <EditWorkoutForm
-          workoutId={workout.id}
-          initialName={workout.name}
-          initialStartedAt={workout.startedAt}
-        />
-      </CardContent>
-    </Card>
+    <>
+      <Card>
+        <CardHeader>
+          <CardTitle>Edit workout</CardTitle>
+          <CardDescription>Update this workout session.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <EditWorkoutForm
+            workoutId={workout.id}
+            initialName={workout.name}
+            initialStartedAt={workout.startedAt}
+          />
+        </CardContent>
+      </Card>
+      <LogExercises
+        workoutId={workout.id}
+        workoutExercises={workout.workoutExercises}
+        exercises={exercises}
+      />
+    </>
   );
 }
 

@@ -44,7 +44,7 @@ async function main() {
     .returning({ id: workoutExercises.id });
 
   const setRows = plan.flatMap(([, , , weights], i) =>
-    weights.map((weight, j) => ({ workoutExerciseId: we[i].id, setNumber: j + 1, weight })),
+    weights.map((weight, j) => ({ workoutExerciseId: we[i].id, setNumber: j + 1, weight, reps: 8 })),
   );
   await db.insert(sets).values(setRows);
 

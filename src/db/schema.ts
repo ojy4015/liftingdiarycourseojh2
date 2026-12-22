@@ -68,6 +68,7 @@ export const sets = pgTable(
       .references(() => workoutExercises.id, { onDelete: 'cascade' }),
     setNumber: integer('set_number').notNull(),
     weight: numeric({ precision: 6, scale: 2 }),
+    reps: integer().notNull().default(0),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [unique().on(t.workoutExerciseId, t.setNumber)],

@@ -1,0 +1,1 @@
+ALTER TABLE "sets" ADD COLUMN "reps" integer DEFAULT 0 NOT NULL;
