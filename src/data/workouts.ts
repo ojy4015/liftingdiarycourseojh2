@@ -73,3 +73,26 @@ export async function updateWorkout(
     .returning();
   return workout ?? null;
 }
+
+export async function getWorkoutWithExercises(workoutId: number) {
+  const { userId } = await auth();
+  if (!userId) throw new Error("Unauthorized");
+
+  const workout = await db.query.workouts.findFirst({
+    where: { id: workoutId, userId },
+    with: {
+      workoutExercises: {
+        orderBy: { order: "asc" },
+        with: {
+          exercise: true,
+          sets: { orderBy: { setNumber: "asc" } },
+        },
+      },
+    },
+  });
+  return workout ?? null;
+}
+
+export type WorkoutWithExercises = NonNullable<
+  Awaited<ReturnType<typeof getWorkoutWithExercises>>
+>;

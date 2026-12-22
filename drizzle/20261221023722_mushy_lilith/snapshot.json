@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "0c95ee95-cda4-4b09-8485-463093cc266f",
+  "prevIds": [
+    "d3f4c408-d27c-4921-a538-b48b3577f9cb"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "sets",
+        "reps"
+      ],
+      "writes": [
+        "s|col|public.sets.reps",
+        "n|col|public.sets.reps",
+        "e|col|public.sets.reps"
+      ],
+      "reads": [
+        "n|tbl|public.sets",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "sets",
+        "name": "reps",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}
